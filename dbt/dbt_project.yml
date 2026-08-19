@@ -1,0 +1,23 @@
+name: basalt_warehouse
+version: "0.1.0"
+config-version: 2
+profile: basalt_warehouse
+
+model-paths: ["models"]
+test-paths: ["tests"]
+analysis-paths: ["analyses"]
+macro-paths: ["macros"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  basalt_warehouse:
+    staging:
+      +materialized: view
+      +schema: analytics
+    intermediate:
+      +materialized: view
+      +schema: analytics
+    marts:
+      +materialized: table
+      +schema: analytics

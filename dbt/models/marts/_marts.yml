@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: fct_current_findings
+    description: Findings present in the latest complete scan for each stable scope.
+    columns:
+      - name: scope_key
+        tests: [not_null]
+      - name: fingerprint
+        tests: [not_null]
+      - name: current_scan_id
+        tests: [not_null]
+
+  - name: fct_posture_drift_daily
+    description: Daily event counts for new, reopened, persistent, and resolved findings.
+    columns:
+      - name: event_date
+        tests: [not_null]
+      - name: drift_event
+        tests:
+          - accepted_values:
+              arguments:
+                values: ["new", "persistent", "reopened", "resolved"]
+
+  - name: fct_scan_health
+    description: Scanner operational health and authoritative-drift eligibility.
+    columns:
+      - name: completed_at
+        tests: [not_null]
+      - name: scope_key
+        tests: [not_null]

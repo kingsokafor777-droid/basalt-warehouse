@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+*.so
+
+# Environments
+.venv/
+venv/
+env/
+
+# Tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.tox/
+
+# Editors
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# Sensitive scanner artifacts and warehouse outputs
+*.sarif
+*.jsonl
+!examples/*.jsonl
+scan.json
+findings.json
+out.*.json
+artifacts/
+.basaltrc
+
+# Local warehouse files and DuckDB write-ahead log
+.basalt/
+*.duckdb
+*.duckdb.wal
+*.duckdb.tmp
+
+# dbt runtime artifacts
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/
+
+dbt/.user.yml

@@ -1,0 +1,8 @@
+basalt_warehouse:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('BASALT_WAREHOUSE_DB', '../.basalt/basalt.duckdb') }}"
+      schema: analytics
+      threads: 4
