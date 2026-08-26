@@ -11,9 +11,11 @@ COPY pyproject.toml README.md LICENSE ./
 COPY src ./src
 COPY dbt ./dbt
 
-RUN python -m pip install --no-cache-dir --upgrade pip \
-    && python -m pip install --no-cache-dir --prefix=/install "basalt-core @ git+https://github.com/kingsokafor777-droid/basalt-core@1b70c2c" \
-    && python -m pip install --no-cache-dir --prefix=/install .
+RUN python -m pip wheel --no-cache-dir --wheel-dir=/wheels \
+        "basalt-core @ git+https://github.com/kingsokafor777-droid/basalt-core@1b70c2c" \
+        . \
+    && python -m pip install --no-cache-dir --no-index --find-links=/wheels --prefix=/install \
+        basalt-core basalt-warehouse
 
 FROM cgr.dev/chainguard/python:latest@sha256:069011a0d23f43c1cb6fbee4e1d21f741107db4ba60c298258290b46ceefdcba
 
